@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Sales Predictor</title>
+  <style>
+    body{margin:0;font-family:system-ui,sans-serif;background:#f5f3ef;color:#1e1b16;display:grid;place-items:center;padding:16px}
+    .card{width:min(100%,500px);background:#fff;border:1px solid #ddd;border-radius:16px;padding:20px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+    h1{margin:0 0 8px;font-size:26px}
+    p{margin:0 0 16px;color:#5a554e}
+    .form{display:grid;gap:12px}
+    .field{display:grid;gap:6px}
+    label{font-weight:700;font-size:14px}
+    input,select,button{font:inherit}
+    input,select{width:100%;min-height:42px;padding:10px 12px;border-radius:10px;border:1px solid #ccc;background:#faf9f6}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .btn{min-height:42px;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .primary{background:#0d7377;color:#fff}
+    .ghost{background:#fff;border:1px solid #ccc;color:#1e1b16}
+    .out{margin-top:16px;padding:14px;border-radius:12px;background:#f0f7f6;border:1px solid #c7dedc}
+    .pill{display:inline-block;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:8px}
+    .yes{background:#e6f4e1;color:#2c6e2c}
+    .no{background:#fee8de;color:#8a3b11}
+    .algo{margin-top:16px;padding:12px;border-radius:12px;background:#faf9f6;border:1px solid #ddd;font-size:14px}
+    .algo h3{margin:0 0 6px;font-size:16px}
+    .algo p{margin:0;color:#5a554e}
+    code{background:#f0f0f0;padding:2px 5px;border-radius:5px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Simple Sales Predictor</h1>
+    <p>Assignment website: 2 inputs → 1 output using decision tree logic.</p>
+
+    <form id="form" class="form">
+      <div class="field">
+        <label for="sales">Sales amount</label>
+        <input id="sales" type="number" value="5000" min="0">
+      </div>
+      <div class="field">
+        <label for="discount">Discount</label>
+        <select id="discount">
+          <option value="low">Low</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="submit">Predict</button>
+        <button class="btn ghost" type="button" id="sampleBtn">Sample values</button>
+      </div>
+    </form>
+
+    <section class="out" aria-live="polite">
+      <div id="pill" class="pill yes">Decision tree output</div>
+      <h2 id="result" style="margin:0 0 4px;font-size:20px">Customer will purchase</h2>
+      <p id="explain" style="margin:0;color:#5a554e">Rule: if sales ≥ 4000 OR discount = High → purchase = Yes</p>
+    </section>
+
+    <section class="algo">
+      <h3>Algorithm used: Decision Tree</h3>
+      <p>This prediction uses a simple decision tree-style rule:
+         <code>If Sales ≥ 4000 OR Discount = High → Customer will purchase</code>,
+         otherwise <code>Customer will not purchase</code>.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("form");
+    const sales = document.getElementById("sales");
+    const discount = document.getElementById("discount");
+    const pill = document.getElementById("pill");
+    const result = document.getElementById("result");
+    const explain = document.getElementById("explain");
+    const sampleBtn = document.getElementById("sampleBtn");
+
+    function predict() {
+      const s = Number(sales.value || 0);
+      const d = discount.value.trim().toLowerCase();
+
+      const yes = s >= 4000 || d === "high";
+
+      pill.className = "pill " + (yes ? "yes" : "no");
+      pill.textContent = yes ? "Prediction: Yes" : "Prediction: No";
+
+      result.textContent = yes
+        ? "Customer will purchase"
+        : "Customer will not purchase";
+
+      explain.textContent = yes
+        ? "Rule used: Sales ≥ 4000 OR Discount = High."
+        : "Rule used: Sales < 4000 AND Discount = Low.";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      predict();
+    });
+
+    sampleBtn.addEventListener("click", () => {
+      sales.value = 2500;
+      discount.value = "low";
+      predict();
+    });
+
+    predict();
+  </script>
+</body>
+</html>
